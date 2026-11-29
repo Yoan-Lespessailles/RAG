@@ -1,0 +1,19 @@
+{
+  "nombre_documents": 1,
+  "nombre_pages": 6,
+  "nombre_sections": 28,
+  "nombre_passages": 32,
+  "preparation_s": 1.5960739080001076,
+  "chargement_embeddings_s": 1.6571724240020558,
+  "indexation_s": 1.8662680170018575,
+  "chargement_reranker_s": 3.138537319999159,
+  "chargement_moteur_total_s": 8.322714541998721,
+  "passages_par_document": {
+    "la_cloche_des_roseaux.pdf": 32
+  },
+  "fichiers": [
+    "la_cloche_des_roseaux.pdf"
+  ],
+  "taille_pdf_totale_octets": 81339,
+  "pic_rss_python_mio": 1654.34375
+}

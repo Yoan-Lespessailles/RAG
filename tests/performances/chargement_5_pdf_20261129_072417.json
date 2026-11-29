@@ -1,0 +1,27 @@
+{
+  "nombre_documents": 5,
+  "nombre_pages": 14,
+  "nombre_sections": 68,
+  "nombre_passages": 74,
+  "preparation_s": 1.6623719170020195,
+  "chargement_embeddings_s": 1.6681122710033378,
+  "indexation_s": 3.2491442669997923,
+  "chargement_reranker_s": 3.1410006519981835,
+  "chargement_moteur_total_s": 9.77866969599927,
+  "passages_par_document": {
+    "la_cloche_des_roseaux.pdf": 32,
+    "01_creation_personnages_nacreval.pdf": 10,
+    "02_equipement_tarifs_nacreval.pdf": 11,
+    "03_butin_recompenses_nacreval.pdf": 11,
+    "04_lieux_notables_nacreval.pdf": 10
+  },
+  "fichiers": [
+    "la_cloche_des_roseaux.pdf",
+    "01_creation_personnages_nacreval.pdf",
+    "02_equipement_tarifs_nacreval.pdf",
+    "03_butin_recompenses_nacreval.pdf",
+    "04_lieux_notables_nacreval.pdf"
+  ],
+  "taille_pdf_totale_octets": 274557,
+  "pic_rss_python_mio": 1673.09765625
+}
