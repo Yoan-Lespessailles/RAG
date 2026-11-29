@@ -19,7 +19,7 @@ def obtenir_moteur():
 
 st.title("La Cloche des roseaux")
 st.write("Pose une question sur le scénario et consulte les passages sources.")
-st.caption("Document : la_cloche_des_roseaux.pdf")
+st.caption("Base documentaire : les PDF du dossier documents/")
 
 
 with st.form("formulaire_question"):

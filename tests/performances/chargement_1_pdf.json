@@ -1,0 +1,12 @@
+{
+  "nombre_documents": 1,
+  "nombre_pages": 6,
+  "nombre_sections": 28,
+  "nombre_passages": 32,
+  "preparation_s": 1.592467274000228,
+  "chargement_embeddings_s": 2.468235567001102,
+  "indexation_s": 3.9723132110011647,
+  "chargement_reranker_s": 3.343718349999108,
+  "chargement_moteur_total_s": 11.439189233999059,
+  "pic_rss_python_mio": 1652.38671875
+}

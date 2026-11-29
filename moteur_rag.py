@@ -6,75 +6,113 @@ from transformers import AutoTokenizer
 from pathlib import Path
 from sentence_transformers import CrossEncoder
 from threading import Lock
+from time import perf_counter
 
 import re
 import pymupdf
 
-def charger_moteur():
-    # Le PDF reste dans son dossier test/extraction_pdf
+def charger_moteur(fichiers_pdf=None, mesures=None):
     racine = Path(__file__).resolve().parent
-    fichier_pdf = (
-        racine / "tests" / "extraction_pdf" / "la_cloche_des_roseaux.pdf"
-    )
+
+    if fichiers_pdf is None:
+        # Sans liste explicite, charger tous les PDF de documents/.
+        dossier_documents = racine / "documents"
+
+        if not dossier_documents.is_dir():
+            raise FileNotFoundError(
+                f"Dossier documentaire introuvable : {dossier_documents}"
+            )
+
+        fichiers_pdf = sorted(
+            chemin
+            for chemin in dossier_documents.iterdir()
+            if chemin.is_file() and chemin.suffix.lower() == ".pdf"
+        )
+
+    fichiers_pdf = [Path(chemin).resolve() for chemin in fichiers_pdf]
+
+    if not fichiers_pdf:
+        raise ValueError("Aucun PDF fourni.")
+
+    if len(set(fichiers_pdf)) != len(fichiers_pdf):
+        raise ValueError("La liste contient plusieurs fois le même fichier.")
+
+    # Vérifier tous les chemins avant de commencer le traitement.
+    for fichier_pdf in fichiers_pdf:
+        if not fichier_pdf.is_file():
+            raise FileNotFoundError(f"PDF introuvable : {fichier_pdf}")
+
+    # Le dictionnaire fourni recevra les mesures sans changer
+    # les quatre éléments renvoyés à l’interface.
+    if mesures is None:
+        mesures = {}
+
+    debut_total = perf_counter()
+    debut_preparation = perf_counter()
 
     sections = []
+    nombre_pages = 0
 
-    with pymupdf.open(fichier_pdf) as document:
-        for numero_page, page in enumerate(document, start=1):
-            section_courante = None
+    # Ajouter les sections de chaque PDF au même corpus.
+    for fichier_pdf in fichiers_pdf:
+        with pymupdf.open(fichier_pdf) as document:
+            nombre_pages += len(document)
 
-            # Le format "dict" conserve le texte et sa mise en forme :
-            # blocs, lignes, fragments de texte et tailles de police.
-            contenu = page.get_text("dict", sort=True)
+            for numero_page, page in enumerate(document, start=1):
+                section_courante = None
 
-            for bloc in contenu["blocks"]:
-                # Ne traiter que les blocs de texte.
-                if bloc["type"] != 0:
-                    continue
+                # Le format "dict" conserve le texte et sa mise en forme :
+                # blocs, lignes, fragments de texte et tailles de police.
+                contenu = page.get_text("dict", sort=True)
 
-                for ligne in bloc["lines"]:
-                    fragments = ligne["spans"]
-
-                    texte = "".join(
-                        fragment["text"] for fragment in fragments
-                    )
-
-                    texte = " ".join(texte.split())
-
-                    if not texte:
+                for bloc in contenu["blocks"]:
+                    # Ne traiter que les blocs de texte.
+                    if bloc["type"] != 0:
                         continue
 
-                    # Retirer le pied de page et la pagination.
-                    if texte.startswith("LA CLOCHE DES ROSEAUX"):
-                        continue
+                    for ligne in bloc["lines"]:
+                        fragments = ligne["spans"]
 
-                    if re.fullmatch(r"\d+\s*/\s*\d+", texte):
-                        continue
+                        texte = "".join(
+                            fragment["text"] for fragment in fragments
+                        )
 
-                    # Dans CE PDF, les titres de section sont en 13 points.
-                    # La petite marge évite une comparaison exacte de décimaux.
-                    est_titre_section = all(
-                        12.5 <= fragment["size"] <= 13.5
-                        for fragment in fragments
-                        if fragment["text"].strip()
-                    )
+                        texte = " ".join(texte.split())
 
-                    if est_titre_section:
-                        # Commencer une nouvelle section.
-                        section_courante = {
-                            "titre": texte,
-                            "lignes": [],
-                            "source": fichier_pdf.name,
-                            "page": numero_page,
-                        }
-                        sections.append(section_courante)
+                        if not texte:
+                            continue
 
-                    elif section_courante is not None:
-                        # Rattacher le texte au dernier titre rencontré.
-                        section_courante["lignes"].append(texte)
+                        # Retirer le pied de page et la pagination.
+                        if texte.startswith("LA CLOCHE DES ROSEAUX"):
+                            continue
 
-                    # Le texte avant la première section est ignoré :
-                    # numéro de chapitre, grand titre et sous-titre de page.
+                        if re.fullmatch(r"\d+\s*/\s*\d+", texte):
+                            continue
+
+                        # Dans CE PDF, les titres de section sont en 13 points.
+                        # La petite marge évite une comparaison exacte de décimaux.
+                        est_titre_section = all(
+                            12.5 <= fragment["size"] <= 13.5
+                            for fragment in fragments
+                            if fragment["text"].strip()
+                        )
+
+                        if est_titre_section:
+                            # Commencer une nouvelle section.
+                            section_courante = {
+                                "titre": texte,
+                                "lignes": [],
+                                "source": fichier_pdf.name,
+                                "page": numero_page,
+                            }
+                            sections.append(section_courante)
+
+                        elif section_courante is not None:
+                            # Rattacher le texte au dernier titre rencontré.
+                            section_courante["lignes"].append(texte)
+
+                        # Le texte avant la première section est ignoré :
+                        # numéro de chapitre, grand titre et sous-titre de page.
 
     # Réunir les lignes du corps de chaque section.
     for section in sections:
@@ -148,30 +186,36 @@ def charger_moteur():
                 "numero": numero,
             })
 
-    print(f"\nNombre de sections : {len(sections)}")
-    print(f"Nombre de passages : {len(passages)}")
+    if not passages:
+        raise ValueError(
+            "Aucun passage extrait. Vérifie la structure des PDF."
+        )
 
-    # Examiner tous les passages issus de la première page.
-    for passage in passages:
-        if passage["page"] == 1:
-            print(
-                f"\nSection : {passage['section']}"
-                f" — morceau {passage['numero']}"
-            )
-            print(
-                f"Page : {passage['page']}"
-                f" — {compter_tokens(passage['texte'])} tokens de texte"
-            )
-            print(passage["texte"])
-            print("-" * 60)
+    mesures["nombre_documents"] = len(fichiers_pdf)
+    mesures["nombre_pages"] = nombre_pages
+    mesures["nombre_sections"] = len(sections)
+    mesures["nombre_passages"] = len(passages)
 
-    print("\nChargement du modèle d’embeddings...", flush=True)
+    # Inclut l’extraction, le chargement du tokenizer et le découpage.
+    mesures["preparation_s"] = perf_counter() - debut_preparation
+
+    print(
+        f"\nCorpus : {len(fichiers_pdf)} PDF, "
+        f"{nombre_pages} pages, {len(passages)} passages",
+        flush=True,
+    )
+
+    debut_embeddings = perf_counter()
 
     # Conserver le même modèle et les mêmes réglages que le test précédent.
     embeddings = HuggingFaceEmbeddings(
         model_name=nom_modele,
         model_kwargs={"device": "cpu"},
         encode_kwargs={"normalize_embeddings": True},
+    )
+
+    mesures["chargement_embeddings_s"] = (
+        perf_counter() - debut_embeddings
     )
 
     textes = []
@@ -188,17 +232,27 @@ def charger_moteur():
 
     print("Création de l’index FAISS...", flush=True)
 
+    # Les modèles sont déjà chargés : cette durée mesure le calcul des embeddings du corpus et la création de FAISS.
+    debut_indexation = perf_counter()
+
     index = FAISS.from_texts(
         texts=textes,
         embedding=embeddings,
         metadatas=metadonnees,
     )
 
-        # Charger une seule instance du modèle de reclassement.
+    mesures["indexation_s"] = perf_counter() - debut_indexation
+
+    debut_reranker = perf_counter()
+
     reranker = CrossEncoder(
         "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
         device="cpu",
         max_length=512,
+    )
+
+    mesures["chargement_reranker_s"] = (
+        perf_counter() - debut_reranker
     )
 
     # Préparer le client qui communique avec Ollama.
@@ -210,7 +264,11 @@ def charger_moteur():
         num_predict=200,
     )
 
-    # Le verrou évitera des appels simultanés sur ces ressources partagées.
+    # La création du client ChatOllama ne charge pas Qwen : son chargement éventuel aura lieu au premier appel.
+    mesures["chargement_moteur_total_s"] = (
+        perf_counter() - debut_total
+    )
+
     return index, reranker, llm, Lock()
 
 CONSIGNE = (
