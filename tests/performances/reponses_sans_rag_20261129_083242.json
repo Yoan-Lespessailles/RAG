@@ -1,0 +1,62 @@
+{
+  "mode": "sans_rag",
+  "modele": "qwen3:4b-instruct",
+  "consigne": "Réponds en français, brièvement. La question porte sur le scénario de jeu de rôle « La Cloche des roseaux », situé à Nacreval. Respecte les montants et leurs conditions. Si tu ne connais pas la réponse, indique-le sans inventer.",
+  "requetes": [
+    {
+      "repetition": 1,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Je ne connais pas le prix exact d'un flacon d'huile de limaille dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Ce détail n'est pas mentionné dans les informations disponibles. Si tu as un contexte précis ou une source officielle, je peux t’aider à l’interpréter.",
+      "duree_s": 19.90494445299919
+    },
+    {
+      "repetition": 1,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement dans « La Cloche des roseaux ». Le scénario ne prévoit pas que la victoire contre la Veilleuse arrête définitivement les attaques. Il faut suivre les conditions spécifiques du jeu pour mettre fin aux menaces, notamment en résolvant les enjeux liés à la cloche et à l'équilibre du monde de Nacreval.",
+      "duree_s": 25.309984126000927
+    },
+    {
+      "repetition": 1,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Je ne connais pas le nom du frère d'Orven dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Cette information n'est pas disponible dans mes données ou dans le scénario officiel. Si tu as d'autres questions sur le jeu, je ferai de mon mieux pour t'aider.",
+      "duree_s": 17.192592041999887
+    },
+    {
+      "repetition": 2,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Je ne connais pas le prix exact d'un flacon d'huile de limaille dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Ce détail n'est pas mentionné dans les informations disponibles. Si tu as un contexte précis ou une source officielle, je peux t’aider à l’interpréter.",
+      "duree_s": 17.091135577000387
+    },
+    {
+      "repetition": 2,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement dans « La Cloche des roseaux ». Le scénario ne prévoit pas que la victoire contre la Veilleuse arrête définitivement les attaques. Il faut suivre les conditions spécifiques du jeu pour résoudre ce problème.",
+      "duree_s": 19.988164081998548
+    },
+    {
+      "repetition": 2,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Je ne connais pas le nom du frère d'Orven dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Cette information n'est pas disponible dans mes données ou dans le scénario officiel. Si tu as d'autres questions sur le jeu, je ferai de mon mieux pour t'aider.",
+      "duree_s": 18.238474416000827
+    },
+    {
+      "repetition": 3,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Je ne connais pas le prix exact d'un flacon d'huile de limaille dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Ce détail n'est pas mentionné dans les informations disponibles. Si tu as un contexte précis ou une source officielle, je peux t’aider à l’interpréter.",
+      "duree_s": 17.460968660998333
+    },
+    {
+      "repetition": 3,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement dans « La Cloche des roseaux ». Le scénario ne prévoit pas que la victoire contre la Veilleuse arrête définitivement les attaques. Il faut suivre les conditions spécifiques du jeu pour résoudre ce problème.",
+      "duree_s": 18.834526847000234
+    },
+    {
+      "repetition": 3,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Je ne connais pas le nom du frère d'Orven dans le scénario de jeu de rôle « La Cloche des roseaux » situé à Nacreval. Cette information n'est pas disponible dans mes données ou dans le scénario officiel. Si tu as d'autres questions sur le jeu, je ferai de mon mieux pour t'aider.",
+      "duree_s": 17.106074413000897
+    }
+  ],
+  "preparation_qwen_s": 10.586417534999782
+}

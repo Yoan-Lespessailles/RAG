@@ -1,0 +1,338 @@
+{
+  "nombre_documents": 5,
+  "chargement": {
+    "nombre_documents": 5,
+    "nombre_pages": 14,
+    "nombre_sections": 68,
+    "nombre_passages": 74,
+    "preparation_s": 1.706279165999149,
+    "chargement_embeddings_s": 1.985954744999617,
+    "indexation_s": 4.473222520999116,
+    "chargement_reranker_s": 3.201431708999735,
+    "chargement_moteur_total_s": 11.433617517999664
+  },
+  "preparation_qwen": {
+    "duree_s": 1.1279465460029314,
+    "pic_python_rss_echantillonne_mio": 1524.95703125,
+    "pic_ollama_somme_rss_echantillonne_mio": 3074.859375,
+    "nombre_echantillons": 7
+  },
+  "intervalle_memoire_s": 0.2,
+  "requetes": [
+    {
+      "repetition": 1,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Un flacon d’huile de limaille coûte 9 couronnes.",
+      "sources": [
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Huile de limaille",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Lysa",
+          "numero": 1
+        },
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Barre de frappe et outils",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Orven",
+          "numero": 1
+        }
+      ],
+      "duree_s": 5.4589426050006296,
+      "pic_python_rss_echantillonne_mio": 1574.0703125,
+      "pic_ollama_somme_rss_echantillonne_mio": 3074.859375,
+      "nombre_echantillons": 27
+    },
+    {
+      "repetition": 1,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement. Selon l'Extrait 2, il faut accomplir les trois étapes du rituel pour que la Veilleuse disparaisse définitivement et que les attaques cesserent. Vaincre la Veilleuse au combat ne remplit pas cette condition.",
+      "sources": [
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 3,
+          "section": "Le vrai déclencheur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 6,
+          "section": "Effet du rituel",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Le silence du fer",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Caractéristiques de combat",
+          "numero": 1
+        }
+      ],
+      "duree_s": 20.615387136997015,
+      "pic_python_rss_echantillonne_mio": 1570.53125,
+      "pic_ollama_somme_rss_echantillonne_mio": 2997.41015625,
+      "nombre_echantillons": 97
+    },
+    {
+      "repetition": 1,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Information absente des passages.",
+      "sources": [
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 2,
+          "section": "Les quais d’Orven",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Orven, le passeur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Maëla, la survivante",
+          "numero": 1
+        },
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 1,
+          "section": "L’auberge du Héron gris",
+          "numero": 1
+        }
+      ],
+      "duree_s": 42.79841690399917,
+      "pic_python_rss_echantillonne_mio": 1545.2578125,
+      "pic_ollama_somme_rss_echantillonne_mio": 3073.45703125,
+      "nombre_echantillons": 203
+    },
+    {
+      "repetition": 2,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Un flacon d’huile de limaille coûte 9 couronnes.",
+      "sources": [
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Huile de limaille",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Lysa",
+          "numero": 1
+        },
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Barre de frappe et outils",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Orven",
+          "numero": 1
+        }
+      ],
+      "duree_s": 5.723171145000379,
+      "pic_python_rss_echantillonne_mio": 1493.35546875,
+      "pic_ollama_somme_rss_echantillonne_mio": 3071.9375,
+      "nombre_echantillons": 28
+    },
+    {
+      "repetition": 2,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement. Selon l'Extrait 2, il faut accomplir les trois étapes du rituel pour que la Veilleuse disparaisse définitivement et que les attaques cesserent. Vaincre la Veilleuse au combat ne remplit pas cette condition.",
+      "sources": [
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 3,
+          "section": "Le vrai déclencheur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 6,
+          "section": "Effet du rituel",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Le silence du fer",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Caractéristiques de combat",
+          "numero": 1
+        }
+      ],
+      "duree_s": 19.625888960999873,
+      "pic_python_rss_echantillonne_mio": 1500.90234375,
+      "pic_ollama_somme_rss_echantillonne_mio": 3068.78515625,
+      "nombre_echantillons": 94
+    },
+    {
+      "repetition": 2,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Information absente des passages.",
+      "sources": [
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 2,
+          "section": "Les quais d’Orven",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Orven, le passeur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Maëla, la survivante",
+          "numero": 1
+        },
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 1,
+          "section": "L’auberge du Héron gris",
+          "numero": 1
+        }
+      ],
+      "duree_s": 2.627759007998975,
+      "pic_python_rss_echantillonne_mio": 1505.2890625,
+      "pic_ollama_somme_rss_echantillonne_mio": 3155.51953125,
+      "nombre_echantillons": 14
+    },
+    {
+      "repetition": 3,
+      "question": "Combien coûte un flacon d’huile de limaille ?",
+      "reponse": "Un flacon d’huile de limaille coûte 9 couronnes.",
+      "sources": [
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Huile de limaille",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Lysa",
+          "numero": 1
+        },
+        {
+          "source": "02_equipement_tarifs_nacreval.pdf",
+          "page": 1,
+          "section": "Barre de frappe et outils",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 5,
+          "section": "Chez Orven",
+          "numero": 1
+        }
+      ],
+      "duree_s": 5.29294348500116,
+      "pic_python_rss_echantillonne_mio": 1498.11328125,
+      "pic_ollama_somme_rss_echantillonne_mio": 3071.89453125,
+      "nombre_echantillons": 26
+    },
+    {
+      "repetition": 3,
+      "question": "Vaincre la Veilleuse au combat suffit-il à mettre fin aux attaques définitivement ?",
+      "reponse": "Non, vaincre la Veilleuse au combat ne suffit pas à mettre fin aux attaques définitivement. Selon l'Extrait 2, il faut accomplir les trois étapes du rituel pour que la Veilleuse disparaisse définitivement et que les attaques cesserent. Vaincre la Veilleuse au combat ne remplit pas cette condition.",
+      "sources": [
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 3,
+          "section": "Le vrai déclencheur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 6,
+          "section": "Effet du rituel",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Le silence du fer",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 4,
+          "section": "Caractéristiques de combat",
+          "numero": 1
+        }
+      ],
+      "duree_s": 19.603868444999534,
+      "pic_python_rss_echantillonne_mio": 1499.1328125,
+      "pic_ollama_somme_rss_echantillonne_mio": 3067.2421875,
+      "nombre_echantillons": 94
+    },
+    {
+      "repetition": 3,
+      "question": "Quel est le nom du frère d’Orven ?",
+      "reponse": "Information absente des passages.",
+      "sources": [
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 2,
+          "section": "Les quais d’Orven",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Orven, le passeur",
+          "numero": 1
+        },
+        {
+          "source": "la_cloche_des_roseaux.pdf",
+          "page": 2,
+          "section": "Maëla, la survivante",
+          "numero": 1
+        },
+        {
+          "source": "04_lieux_notables_nacreval.pdf",
+          "page": 1,
+          "section": "L’auberge du Héron gris",
+          "numero": 1
+        }
+      ],
+      "duree_s": 2.291938239999581,
+      "pic_python_rss_echantillonne_mio": 1499.6171875,
+      "pic_ollama_somme_rss_echantillonne_mio": 3070.234375,
+      "nombre_echantillons": 12
+    }
+  ]
+}
